@@ -46,29 +46,60 @@ A **RoboFlow** _Operation_ is a specification of a service to be called to trans
 
 ```
 {
-   input: input
+   input: in
    output: out
-   service: http://robokop.renci.org.
+   service: http://robokop.renci.org/simple/expand
+   options: {...}
 }
 ```
 
-`input` is a string that defines the name of the input curie list. By default an input value of input.
+* `input` can be one of the following
+  * _string_ that defines the name of the input curie list. An `input` value of can refer to one of the input fields of the **RoboFlow** _Workflow_ (see below) or one of the output fields of a **RoboFlow** _Workflow_
+  * _list of strings_ as above to define multiple inputs
+* `output` is a string that defines a name for the output curie list. This output name can be used as the input to another operation in a **RoboFlow** _Workflow_ (see below)
+* `service` is a url of the service to be called
+* `options` (optional) is a JSON object of additional options to be delivered to the service
 
 ### RoboFlow Workflow
-
-
+A _Workflow_ is a specification of a set of interconnected operations. To be compatible with 
 
 ```
 {
-  input: [curies]
-  sequence: [
+  "input": {
+    "diseases": [curies]
+  },
+  "output": "combinedGenes",
+  "options": [
     {
-      input: input
-      output: out1
-      service: http://robokop.renci.org.
-      
+      "input": "diseases",
+      "output": "genes1",
+      "service": "http://robokop.renci.org/simple/expand/disease/gene",
     },
-
+    {
+      "input": "genes1",
+      "output": "goTerms1",
+      "service": "http://robokop.renci.org/simple/expand/gene/biological_process",
+    },
+    {
+      "input": "goTerms1",
+      "output": "genes1Enriched",
+      "service": "http://robokop.renci.org/simple/enrich/biological_process/gene",
+    },
+    {
+      "input": "diseases",
+      "output": "diseases2",
+      "service": "http://robokop.renci.org/simple/similarBy/disease/phenotype",
+    },
+    {
+      "input": "diseases2"
+      "output": "genes2"
+      "service": "http://robokop.renci.org/simple/expand/disease/gene",
+    },
+    {
+      "input": ["genes1", "genes2"] 
+      "output": "combinedGenes"
+      "service": "http://robokop.renci.org/simple/union",
+    },
   ]
 }
 ```
