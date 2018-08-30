@@ -39,7 +39,7 @@ and return:
 * `input` can be
   * a single curie object
   * a list of curie objects
-  * an object where each field is a curie object or list of curie objects. The property names provide references to the specific lists.
+  * an object where each field is a curie object or list of curie objects. The property names provide the service a way to reference each list
 * `options` allows for services to expose parameters that alter behavior of the service without needing to create additional. `options` can be omitted if necessary.
 
 
@@ -47,7 +47,7 @@ and return:
 The **RoboFlow** service takes in an input _curie list_ and a defined sequence of operations. 
 
 ### **RoboFlow** Operations
-A **RoboFlow** _Operation_ is a specification of a service to be called to transform curie lists. Operations are defined as follow
+A **RoboFlow** _Operation_ is a specification of a service to be called to transform curie lists. Operations are defined as:
 
 ```
 {
@@ -59,9 +59,9 @@ A **RoboFlow** _Operation_ is a specification of a service to be called to trans
 ```
 
 * `input` can be one of the following
-  * _string_ that defines the name of the input curie list. An `input` value of can refer to one of the input fields of the **RoboFlow** _Workflow_ (see below) or one of the output fields of a **RoboFlow** _Workflow_
+  * _string_ - a variable name. Variables can refer to one of the input fields of the **RoboFlow** _Workflow_ (see below) or one of the output fields of another **RoboFlow** _Workflow Operation_ (see below)
   * _list of strings_ as above to define multiple inputs
-* `output` is a string that defines a name for the output curie list. This output name can be used as the input to another operation in a **RoboFlow** _Workflow_ (see below)
+* `output` - a variable name to assign to the output. This output name can be used as the input to another operation in a **RoboFlow** _Workflow_ (see below), or to define the output of the Workflow (see below)
 * `service` is a url of the service to be called
 * `options` (optional) is a JSON object of additional options to be delivered to the service
 
@@ -74,7 +74,7 @@ A _Workflow_ is a specification of a set of interconnected operations. To be com
     "diseases": [curies]
   },
   "output": "combinedGenes",
-  "options": [
+  "operations": [
     {
       "input": "diseases",
       "output": "genes1",
@@ -96,18 +96,28 @@ A _Workflow_ is a specification of a set of interconnected operations. To be com
       "service": "http://robokop.renci.org/simple/similarBy/disease/phenotype",
     },
     {
-      "input": "diseases2"
-      "output": "genes2"
+      "input": "diseases2",
+      "output": "genes2",
       "service": "http://robokop.renci.org/simple/expand/disease/gene",
     },
     {
-      "input": ["genes1", "genes2"] 
-      "output": "combinedGenes"
+      "input": ["genes1", "genes2"],
+      "output": "combinedGenes",
       "service": "http://robokop.renci.org/simple/union",
     },
   ]
 }
 ```
 
-## Potential Future Development
-### 
+#### Notes:
+* if a single curie or a curie list the variable name "input" is automatically assigned
+* A valid output variable name must be provided
+* The directed graph defined by the operations must be acyclic
+
+## Potential Future Enhancements
+* Dependencies - some services may need on other meta data other than just `curie`
+* Previous history - Higher level reasoning may want to know more information about how an answer got there.
+
+
+## Concerns
+* This specification is simple but should we use something more standard - [CWL](https://github.com/common-workflow-language/common-workflow-language)
