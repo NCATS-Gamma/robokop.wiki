@@ -6,7 +6,7 @@ The input and output object of **RoboFlow** is known as a _curie list_.
 
 ```
 [{
-  curie: '',
+  "curie": "a:curie",
 }]
 ```
 
@@ -14,9 +14,9 @@ A curie list can also contain additional information as provided by other servic
  
 ```
 [{
-  curie: '',
-  type: '',
-  label: '',
+  "curie": "a:curie",
+  "type": "biolink_model_type",
+  "label": "a nice name for a human for this curie",
 }]
 ```
 
@@ -25,8 +25,8 @@ A **RoboFlow** service is any URL that can accept a post request with the post d
 
 ```
 {
-  input: [curieList],
-  options: {...}
+  "input": [curieList],
+  "options": {...}
 }
 ```
 
@@ -36,7 +36,12 @@ and return:
 [curieList]
 ```
 
-The `options` field allows for services to expose parameters that alter behavior of the service without needing to create additional. `options` can be omitted if necessary.
+* `input` can be
+  * a single curie object
+  * a list of curie objects
+  * an object where each field is a curie object or list of curie objects. The property names provide references to the specific lists.
+* `options` allows for services to expose parameters that alter behavior of the service without needing to create additional. `options` can be omitted if necessary.
+
 
 ## **RoboFlow**
 The **RoboFlow** service takes in an input _curie list_ and a defined sequence of operations. 
@@ -46,10 +51,10 @@ A **RoboFlow** _Operation_ is a specification of a service to be called to trans
 
 ```
 {
-   input: in
-   output: out
-   service: http://robokop.renci.org/simple/expand
-   options: {...}
+   "input": "in",
+   "output": "out",
+   "service": "http://robokop.renci.org/simple/expand",
+   "options": {...}
 }
 ```
 
