@@ -1,16 +1,19 @@
 # **RoboFlow**
 **Roboflow** is a computational graph engine for operating on lists of curies.
 
-## Curie List
-The input and output object of **RoboFlow** is known as a _curie list_. 
+## Input and Output Data Types
+The input and output object of **RoboFlow** is fundamentally lists of curies. These can be specified in several ways.
+
+## Curie Object
+A _curie object_ has one required key `curie`.
 
 ```
-[{
+{
   "curie": "a:curie",
-}]
+}
 ```
 
-A curie list can also contain additional information as provided by other services. Potentially useful information may include the type of biomedical entity and a human readable label to associate with the curie. The only required field is `curie`.
+A _curie object_ can also contain additional information as provided by other services. Potentially useful information may include the type of biomedical entity and a human readable label to associate with the curie. The only required key is `curie`.
  
 ```
 [{
@@ -19,6 +22,23 @@ A curie list can also contain additional information as provided by other servic
   "label": "a nice name for a human for this curie",
 }]
 ```
+
+
+## Curie List
+A _curie list_ is a list of _curie objects_
+
+```
+[
+  {
+    "curie": "a:curie1",
+  },
+  {
+    "curie": "a:curie2",
+  },
+]
+```
+
+## Curie Dict
 
 ## **RoboFlow** Services  
 A **RoboFlow** service is any URL that can accept a post request with the post data:
