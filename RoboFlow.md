@@ -5,22 +5,14 @@
 The input and output object of **RoboFlow** is a list of curies. These can be specified in several ways.
 
 ## Curie Object
-A _curie object_ has one required key `curie`.
-
+A _curie object_ has one required key `curie`. A _curie object_ can also contain additional information as provided by other services. Potentially useful information may include the type of biomedical entity and a human readable label to associate with the curie. The only required key is `curie`.
+ 
 ```
 {
   "curie": "a:curie",
-}
-```
-
-A _curie object_ can also contain additional information as provided by other services. Potentially useful information may include the type of biomedical entity and a human readable label to associate with the curie. The only required key is `curie`.
- 
-```
-[{
-  "curie": "a:curie",
   "type": "biolink_model_type",
   "label": "a nice name for a human for this curie",
-}]
+}
 ```
 
 
@@ -39,7 +31,7 @@ A _curie list_ is a list of _curie objects_
 ```
 
 ## Curie Dictionary
-For some purposes it is convenient to pass multiple curie lists in one package. A _curie diction_ is an object who's keys provide names for and values provide _curie lists_.
+For some purposes it is convenient to pass multiple curie lists in one package. A _curie dictionary_ is an object that provides named _curie lists_.
 
 ```
 {
@@ -66,7 +58,7 @@ For some purposes it is convenient to pass multiple curie lists in one package. 
 In the remainder of this document we will use `[curieList]` to refer to any object of one of the defined types above.
 
 ## **RoboFlow** Services  
-A **RoboFlow** _service_ is one that is capable of receiving and responding with the curie list types described above. There for it is any URL that can accept a post request with the post data:
+A **RoboFlow** _Service_ is one that is capable of receiving and responding with the curie list types described above. Therefore it is any URL that can accept a post request with the post data:
 
 ```
 {
@@ -81,22 +73,23 @@ and return:
 [curieList]
 ```
 
-* `input` is a `[curieList]` and there fore can be one of
+* `input` is a `[curieList]` and therefore can be one of
   * a single curie object
   * a list of curie objects
-  * a curie dictionary - the property names provide the service a way to reference each list
+  * a curie dictionary - the keys provide the service a way to reference each list
 * `options` is a flexible object specific to the service. This allow for services to expose parameters that alter behavior of the service without needing to create additional endpoints. `options` can be omitted.
+* the response is a `[curieList]` and therefore can be any one of the same possibilities as `input`
 
 ## **RoboFlow**
-The **RoboFlow** is an implementation of a **RoboFlow** _service_ where the options define a sequence of other **RoboFlow** services to process a `[curieList]`. Therefore the input is a `[curieList]` and a defined sequence of operations.
+**RoboFlow** is an implementation of a **RoboFlow** _Service_ where the options define a sequence of other **RoboFlow** services to process a `[curieList]`. Therefore the input is a `[curieList]` and a defined sequence of operations.
 
 ### **RoboFlow** Operations
-A **RoboFlow** _Operation_ is a specification for a service to be called to in the sequence of operations. Operations are defined as:
+A **RoboFlow** _Operation_ is a specification for a service to be called in the sequence of operations. Operations are defined as:
 
 ```
 {
-   "input": "in",
-   "output": "out",
+   "input": "var1",
+   "output": "var2",
    "service": "http://robokop.renci.org/simple/expand",
    "options": {...}
 }
@@ -106,7 +99,7 @@ A **RoboFlow** _Operation_ is a specification for a service to be called to in t
   * _string_ - A variable name. Variables are used to reference inputs and outputs of other operations. Therefore this string can refer to one of the input fields of the **RoboFlow** _Workflow_ (see below) or one of the output fields of another **RoboFlow**  _operation_ within a **RoboFlow** _Workflow_ (see below)
   * _list of strings_ as above to define multiple inputs
 * `output` - a variable name to assign to the output. This output name can be used as the input to another **RoboFlow**  _operation_ in a **RoboFlow** _Workflow_ (see below), or to define the output of the **RoboFlow** _Workflow_ (see below)
-* `service` is a url of the service to be called. A post request will be made
+* `service` is a url of the service to be called. A post request will be made.
 * `options` (optional) additional options for the service
 
 ### RoboFlow Workflow
@@ -175,12 +168,12 @@ As mentioned above **RoboFlow** is an implementation of a **RoboFlow** service w
 
 
 #### Notes:
-* If a single curie or a list of curies is used as the input. The variable name "input" is automatically assigned and can be used in the workflow.
+* If a single curie or a list of curies is used as the input, the variable name "input" is automatically assigned and can be used in the workflow.
 * Because **RoboFlow** is itself a **RoboFlow** _service_, they are composable.
 
 ## Potential Future Enhancements
-* Dependencies - some services may need on other meta data other than just `curie`
-* Paths and history - Higher level reasoning may want to know more information about how an answer got to a certain point in the graph. This information is currently discarded.
+* Dependencies - some services may need metadata other than just `curie`
+* Paths and history - higher-level reasoning may want to know more information about how an answer got to a certain point in the graph. This information is currently discarded.
 
 
 ## Concerns
