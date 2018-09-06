@@ -1,7 +1,7 @@
 # Ranking Updates
-* Allow named sets
-* Algorithm modifications for sets - Circuit Theory
-    * Allow for terminal sets 
+* ~~Allow named sets~~
+* ~~Algorithm modifications for sets - Circuit Theory~~
+    * ~~Allow for terminal sets~~
     * How can we approximate enrichment
 * Syntax changes to support different methods
 * Syntax changes to support different graph methods
@@ -16,12 +16,12 @@
 * Meta data  - I give you a curie you give me relevant information
 
 # Flowbokop Services
-* Expand - Modify simple/expand to accept lists
+* ~~Expand~~
 * Similarity - Modify simple/similarity to accept lists (loop through inputs and aggregate results)
 * Enrichment - Port simple/enrichment
 * Union - Simple union of two lists
 * Intersection - Simple intersection of two lists
-* Robokop - Somehow provides an interface to quick?
+* ~~Robokop~~
 * Flowbokop
     * ~~Parsing option~~
     * ~~Form computational graph~~
