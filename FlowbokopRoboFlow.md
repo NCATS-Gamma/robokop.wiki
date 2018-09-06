@@ -1,8 +1,8 @@
-# **RoboFlow**
+# **Flowbokop**
 **Roboflow** is a computational graph engine for operating on lists of curies.
 
 ## Input and Output Data Types
-The input and output object of **RoboFlow** is a list of curies. These can be specified in several ways.
+The input and output object of **Flowbokop** is a list of curies. These can be specified in several ways.
 
 ## Curie Object
 A _curie object_ has one required key `curie`. A _curie object_ can also contain additional information as provided by other services. Potentially useful information may include the type of biomedical entity and a human readable label to associate with the curie. The only required key is `curie`.
@@ -57,8 +57,8 @@ For some purposes it is convenient to pass multiple curie lists in one package. 
 ## Nomenclature
 In the remainder of this document we will use `[curieList]` to refer to any object of one of the defined types above.
 
-## **RoboFlow** Services  
-A **RoboFlow** _Service_ is one that is capable of receiving and responding with the curie list types described above. Therefore it is any URL that can accept a post request with the post data:
+## **Flowbokop** Services  
+A **Flowbokop** _Service_ is one that is capable of receiving and responding with the curie list types described above. Therefore it is any URL that can accept a post request with the post data:
 
 ```
 {
@@ -80,11 +80,11 @@ and return:
 * `options` is a flexible object specific to the service. This allow for services to expose parameters that alter behavior of the service without needing to create additional endpoints. `options` can be omitted.
 * the response is a `[curieList]` and therefore can be any one of the same possibilities as `input`
 
-## **RoboFlow**
-**RoboFlow** is an implementation of a **RoboFlow** _Service_ where the options define a sequence of other **RoboFlow** services to process a `[curieList]`. Therefore the input is a `[curieList]` and a defined sequence of operations.
+## **Flowbokop**
+**Flowbokop** is an implementation of a **Flowbokop** _Service_ where the options define a sequence of other **Flowbokop** services to process a `[curieList]`. Therefore the input is a `[curieList]` and a defined sequence of operations.
 
-### **RoboFlow** Operations
-A **RoboFlow** _Operation_ is a specification for a service to be called in the sequence of operations. Operations are defined as:
+### **Flowbokop** Operations
+A **Flowbokop** _Operation_ is a specification for a service to be called in the sequence of operations. Operations are defined as:
 
 ```
 {
@@ -96,13 +96,13 @@ A **RoboFlow** _Operation_ is a specification for a service to be called in the 
 ```
 
 * `input` can be one of the following
-  * _string_ - A variable name. Variables are used to reference inputs and outputs of other operations. Therefore this string can refer to one of the input fields of the **RoboFlow** _Workflow_ (see below) or one of the output fields of another **RoboFlow**  _operation_ within a **RoboFlow** _Workflow_ (see below)
+  * _string_ - A variable name. Variables are used to reference inputs and outputs of other operations. Therefore this string can refer to one of the input fields of the **Flowbokop** _Workflow_ (see below) or one of the output fields of another **Flowbokop**  _operation_ within a **Flowbokop** _Workflow_ (see below)
   * _list of strings_ as above to define multiple inputs
-* `output` - a variable name to assign to the output. This output name can be used as the input to another **RoboFlow**  _operation_ in a **RoboFlow** _Workflow_ (see below), or to define the output of the **RoboFlow** _Workflow_ (see below)
+* `output` - a variable name to assign to the output. This output name can be used as the input to another **Flowbokop**  _operation_ in a **Flowbokop** _Workflow_ (see below), or to define the output of the **Flowbokop** _Workflow_ (see below)
 * `service` is a url of the service to be called. A post request will be made.
 * `options` (optional) additional options for the service
 
-### RoboFlow Workflow
+### Flowbokop Workflow
 A _Workflow_ is a set of interconnected operations with consistent variable names to define the processing flow.
 
 ```
@@ -154,8 +154,8 @@ A _Workflow_ is a set of interconnected operations with consistent variable name
 * The directed graph defined by the operations must be acyclic
 
 
-### Calling RoboFlow
-As mentioned above **RoboFlow** is an implementation of a **RoboFlow** service where `options` defines a _Workflow_.
+### Calling Flowbokop
+As mentioned above **Flowbokop** is an implementation of a **Flowbokop** service where `options` defines a _Workflow_.
 
 ```
 {
@@ -169,7 +169,7 @@ As mentioned above **RoboFlow** is an implementation of a **RoboFlow** service w
 
 #### Notes:
 * If a single curie or a list of curies is used as the input, the variable name "input" is automatically assigned and can be used in the workflow.
-* Because **RoboFlow** is itself a **RoboFlow** _service_, they are composable.
+* Because **Flowbokop** is itself a **Flowbokop** _service_, they are composable.
 
 ## Potential Future Enhancements
 * Dependencies - some services may need metadata other than just `curie`
