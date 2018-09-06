@@ -4,6 +4,7 @@
     * Allow for terminal sets 
     * How can we approximate enrichment
 * Syntax changes to support different methods
+* Syntax changes to support different graph methods
 * Implement alternative methods that do enrichment like operations everywhere
 
 # Simple Services
