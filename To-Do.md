@@ -19,20 +19,22 @@
 * ~~Expand~~
 * Similarity - Modify simple/similarity to accept lists (loop through inputs and aggregate results)
 * Enrichment - Port simple/enrichment
-* Union - Simple union of two lists
-* Intersection - Simple intersection of two lists
+* ~~Union~~
+* ~~Intersection~~
 * ~~Robokop~~
-* Flowbokop
+    * Update for better output flexibility
+* ~~Flowbokop~~
     * ~~Parsing option~~
     * ~~Form computational graph~~
-    * Call defined services
-    * Service endpoint
+    * ~~Call defined services~~
+    * ~~Service endpoint~~
     * Graph parsing endpoint
+    * Better error handling message passing
 * Meta data - I give you a curie you give me relevant information
 
 # Flowbokop UI
-* Bionames list component
-* Curie list table display - Copy, download
+* ~~Bionames list component~~
+* ~~Curie list table display~~
 * Flowbokop service definition
 * Flowbokop Main page
     * Flowbokop graph display
@@ -51,6 +53,4 @@
 # Robokop UI
 * Paper enrichment concept
 * ICEES entry point
-
-
-
+* Update question specification UI - How?
