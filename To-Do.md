@@ -2,10 +2,8 @@
 * ~~Allow named sets~~
 * ~~Algorithm modifications for sets - Circuit Theory~~
     * ~~Allow for terminal sets~~
-    * How can we approximate enrichment
 * Syntax changes to support different methods
-* Syntax changes to support different graph methods
-* Implement alternative methods that do enrichment like operations everywhere
+* Syntax changes to support different graph input
 
 # Simple Services
 * ~~Expand~~
@@ -17,8 +15,8 @@
 
 # Flowbokop Services
 * ~~Expand~~
-* Similarity - Modify simple/similarity to accept lists (loop through inputs and aggregate results)
-* Enrichment - Port simple/enrichment
+* ~~Similarity~~
+* ~~Enrichment~~
 * ~~Union~~
 * ~~Intersection~~
 * ~~Robokop~~
@@ -28,9 +26,8 @@
     * ~~Form computational graph~~
     * ~~Call defined services~~
     * ~~Service endpoint~~
-    * Graph parsing endpoint
-    * Better error handling message passing
-* Meta data - I give you a curie you give me relevant information
+    * ~~Graph parsing endpoint~~
+* Meta data - Given a curie give any other relevant information
 
 # Flowbokop UI
 * ~~Bionames list component~~
@@ -51,6 +48,6 @@
 * Expand
 
 # Robokop UI
-* Paper enrichment concept
+* Shared paper browser
 * ICEES entry point
-* Update question specification UI - How?
+* Update to question specification UI
