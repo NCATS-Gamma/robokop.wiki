@@ -1,3 +1,29 @@
+# UI
+* Maitenance mode
+* Smaller composable pieces as a tool to enhance development
+  * Jupyter notebook plug-ins?
+* New question - graph editor
+
+# Post Hackathon Maitenance
+* Stuff that is currently broken?
+* API Docs
+* Error handling in public APIs
+
+# Builder maitenance
+* Hierarchical node types etc.
+
+# Robokop Development
+* Predicate lists
+* Logical graph template combination question things
+* Expand the scales of operation
+
+
+
+***
+
+# Old To Do List (Still relevant?)
+
+
 # Ranking Updates
 * ~~Allow named sets~~
 * ~~Algorithm modifications for sets - Circuit Theory~~
@@ -32,12 +58,12 @@
 # Flowbokop UI
 * ~~Bionames list component~~
 * ~~Curie list table display~~
-* Flowbokop service definition
-* Flowbokop Main page
-    * Flowbokop graph display
-    * Flowbokop entry UI - bionames list start - initiate flowbokop workflow
-    * Flowbokop operation definition - service definition with input and output variables
-* Flowbokop output viewer - Integrates with curie list display
+* ~~Flowbokop service definition~~
+* ~~Flowbokop Main page~~
+    * ~~Flowbokop graph display~~
+    * ~~Flowbokop entry UI - bionames list start - initiate flowbokop workflow~~
+    * ~~Flowbokop operation definition - service definition with input and output variables~~
+* ~~Flowbokop output viewer - Integrates with curie list display~~
 
 # Simple UI
 * ~~Search~~
@@ -50,4 +76,6 @@
 # Robokop UI
 * Shared paper browser
 * ICEES entry point
-* Update to question specification UI
+
+
+
