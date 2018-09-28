@@ -1,3 +1,12 @@
+# High Level Goals
+* Continue to develop Flowbokop and use it to solve a complete workflow
+* Enhance Robokop so that it gives better answers
+* Integrate ICEES into Robokop in a powerful way
+
+
+***
+
+
 # UI
 * Maitenance mode
 * Smaller composable pieces as a tool to enhance development
