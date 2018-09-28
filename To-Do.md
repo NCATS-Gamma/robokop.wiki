@@ -1,5 +1,6 @@
 # High Level Goals
 * Continue to develop Flowbokop and use it to solve a complete workflow
+  * Enable the use of external resources
 * Enhance Robokop so that it gives better answers and includes more useful biomedical types (exposures)
 * Integrate ICEES into Robokop in a powerful way
 * Develop an impactful usecase
@@ -8,7 +9,7 @@
 
 
 # UI
-* Maitenance mode
+* Maintenance mode
 * Smaller composable pieces as a tool to enhance development
   * Jupyter notebook plug-ins?
 * New question - graph editor
