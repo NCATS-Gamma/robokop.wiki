@@ -4,7 +4,7 @@
 * Enhance Robokop so that it gives better answers and includes more useful biomedical types (exposures)
 * Integrate ICEES into Robokop in a powerful way
 * Develop an impactful use case
-* Publish Robokop
+* Publish Robokop and ICEES
 
 ***
 
