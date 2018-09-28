@@ -3,7 +3,8 @@
   * Enable the use of external resources
 * Enhance Robokop so that it gives better answers and includes more useful biomedical types (exposures)
 * Integrate ICEES into Robokop in a powerful way
-* Develop an impactful usecase
+* Develop an impactful use case
+* Publish Robokop
 
 ***
 
