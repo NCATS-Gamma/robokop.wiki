@@ -8,6 +8,19 @@
 
 ***
 
+* Design / Open API Doc - Message system
+* Build workflow message system objects and services
+* Integrate workflow message systems with ROS
+* Design entry points for bionames and
+
+* More question templates for the UI
+* Seed questions for UI to have a healthy list of questions/answers
+
+* Keep running workflows - Using the robokop UI
+* Stage environments (For caches etc. and other issues)
+
+
+***
 
 # UI
 * Maintenance mode
@@ -19,6 +32,8 @@
 * Stuff that is currently broken?
 * API Docs
 * Error handling in public APIs
+* Multiple edges between nodes?
+
 
 # Builder maintenance
 * Hierarchical node types etc.
