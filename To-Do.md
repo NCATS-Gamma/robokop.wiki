@@ -13,14 +13,14 @@
 * Maintenance mode
 * Smaller composable pieces as a tool to enhance development
   * Jupyter notebook plug-ins?
-* New question - graph editor
+* ~~New question - graph editor~~
 
-# Post Hackathon Maitenance
+# Post Hackathon Maintenance
 * Stuff that is currently broken?
 * API Docs
 * Error handling in public APIs
 
-# Builder maitenance
+# Builder maintenance
 * Hierarchical node types etc.
 
 # Robokop Development
